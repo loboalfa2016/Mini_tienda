@@ -19,3 +19,4 @@ print(f"the price of the product is {price}")
 print(f"the discount is {discount:.2f}")
 print(f"the total price is {total:.2f}")
 
+
