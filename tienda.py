@@ -1,16 +1,33 @@
-name = str(input("enter your name: ")) 
-product = str(input("enter the product you want to buy: "))
-price = float(input("enter the price of the product: "))
-quantity = int(input("enter the quantity you want to buy: ")) 
+name = str(input("Ingrese su nombre: "))
+client_type = int(input("Tipo de cliente (1=Regular, 2=VIP): "))
+product = str(input("Ingrese el producto que desea comprar: "))
+price = float(input("Ingrese el precio del producto: "))
+quantity = int(input("Ingrese la cantidad que desea comprar: "))
 
 # 1. Subtotal
 subtotal = price * quantity
 
-# 2. Descuento
-discount = 0
-if subtotal >= 50000:
-    discount = subtotal * 0.05
-    print(f"Congratulations {name}! You have received a 5% discount.") 
+# Determinar tipo de cliente legible
+if client_type == 1:
+    cliente_str = "Regular"
+elif client_type == 2:
+    cliente_str = "VIP"
+else:
+    cliente_str = "Desconocido"
+
+# 2. Descuento según reglas:
+# - Regular -> 5%
+# - VIP -> 10%
+# - VIP y subtotal > 200000 -> 15%
+discount_rate = 0.0
+if client_type == 1:
+    discount_rate = 0.05
+elif client_type == 2:
+    discount_rate = 0.10
+    if subtotal > 200000:
+        discount_rate = 0.15
+
+discount = subtotal * discount_rate
 
 # 3. Subtotal con descuento
 subtotal_with_discount = subtotal - discount
@@ -21,15 +38,16 @@ iva = subtotal_with_discount * 0.19
 # 5. Total final
 total_final = subtotal_with_discount + iva
 
-print("Thank you for shopping with us!")
-print(f"Your name is {name} ")
-print(f"Your product is {product} and the quantity is {quantity}")
-print(f"The price of the product is ${price:.2f}")
-print(f"\nDesglose de la compra:")
-print(f"Subtotal: ${subtotal:.2f}")
-print(f"Descuento: -${discount:.2f}")
-print(f"Subtotal con descuento: ${subtotal_with_discount:.2f}")
-print(f"IVA (19%): ${iva:.2f}")
-print(f"Total final: ${total_final:.2f}")
+print("Gracias por comprar con nosotros!")
+print(f"Nombre: {name}")
+print(f"Tipo de cliente: {cliente_str}")
+print(f"Producto: {product} | Cantidad: {quantity}")
+print(f"Precio unitario: ${price:.2f}")
+print("\nDesglose de la compra:")
+print(f"1. Subtotal: ${subtotal:.2f}")
+print(f"2. Descuento: -${discount:.2f}")
+print(f"3. Subtotal con descuento: ${subtotal_with_discount:.2f}")
+print(f"4. IVA (19%): ${iva:.2f}")
+print(f"5. Total final: ${total_final:.2f}")
 
 
