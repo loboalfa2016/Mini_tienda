@@ -63,6 +63,14 @@ iva = subtotal_with_discount * 0.19
 # 5. Total final
 total_final = subtotal_with_discount + iva
 
+# Clasificación de compra según total final
+if total_final < 50000:
+    clasificacion = "Compra pequeña"
+elif total_final < 150000:
+    clasificacion = "Compra mediana"
+else:
+    clasificacion = "Compra grande"
+
 print("Gracias por comprar con nosotros!")
 print(f"Nombre: {name}")
 print(f"Tipo de cliente: {cliente_str}")
@@ -74,5 +82,10 @@ print(f"2. Descuento: -${discount:.2f}")
 print(f"3. Subtotal con descuento: ${subtotal_with_discount:.2f}")
 print(f"4. IVA (19%): ${iva:.2f}")
 print(f"5. Total final: ${total_final:.2f}")
+
+# Mensaje final obligatorio
+print(f"\nGracias por tu compra, {name}.")
+print(f"Eres cliente {cliente_str}.")
+print(f"Tipo de compra: {clasificacion}.")
 
 
