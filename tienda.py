@@ -4,6 +4,31 @@ product = str(input("Ingrese el producto que desea comprar: "))
 price = float(input("Ingrese el precio del producto: "))
 quantity = int(input("Ingrese la cantidad que desea comprar: "))
 
+# validaciones
+error = False
+if not name.strip():
+    print("Nombre obligatorio")
+    error = True
+if client_type not in (1, 2):
+    print("Tipo de cliente inválido")
+    error = True
+if price <= 0:
+    print("Precio inválido")
+    error = True
+if quantity <= 0:
+    print("Cantidad inválida")
+    error = True
+
+# si hay error, terminamos para evitar cálculos posteriores
+if error:
+    # podemos salir inmediatamente
+    import sys
+    sys.exit(1)
+
+
+
+
+
 # 1. Subtotal
 subtotal = price * quantity
 
